@@ -1,48 +1,101 @@
 {
   "expo": {
-    "name": "lamigra",
-    "slug": "lamigra",
+    "name": "La Migra App",
+    "slug": "Iceraider",
+    "newArchEnabled": true,
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "lamigra",
+    "icon": "./assets/images/lamigraicon.png",
+    "scheme": "myapp",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.doph574.Iceraider",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "location",
+          "fetch"
+        ],
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "App needs your location to display user-submitted reports and updates near you.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "App requires location data to function properly.",
+        "NSLocationAlwaysUsageDescription": "Access is needed to track current location for alerts.",
+        "NSCameraUsageDescription": "App needs access to your camera to take photos.",
+        "NSPhotoLibraryUsageDescription": "App needs access to your photo library to upload images.",
+        "NSMicrophoneUsageDescription": "App requires microphone access for voice input and recording.",
+        "NSBluetoothAlwaysUsageDescription": "App uses Bluetooth to detect nearby devices for enhanced functionality.",
+        "NSBluetoothPeripheralUsageDescription": "App needs Bluetooth to connect to peripherals.",
+        "NSContactsUsageDescription": "App requires access to contacts to connect with other users.",
+        "NSCalendarUsageDescription": "App uses calendar access to schedule reminders.",
+        "NSRemindersUsageDescription": "App uses reminders for sending scheduled notifications.",
+        "NSSiriUsageDescription": "App integrates with Siri to handle voice commands.",
+        "NSFaceIDUsageDescription": "App uses Face ID for authentication and login.",
+        "NSHealthShareUsageDescription": "App requires Health data sharing to track your health metrics (if applicable).",
+        "NSHealthUpdateUsageDescription": "App can update Health data to help monitor your fitness.",
+        "NSMotionUsageDescription": "App needs access to motion data to enhance location tracking accuracy.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "myapp"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "package": "com.doph574.Iceraider"
     },
     "web": {
+      "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/lamigraicon.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "dark": {
-            "backgroundColor": "#000000"
-          }
+          "image": "./assets/images/splash.png",
+          "imageWidth": 900,
+          "resizeMode": "cover",
+          "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-image-picker",
+      [
+        "@stripe/stripe-react-native",
+        {
+          "enableGooglePay": true
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
+    },
+    "extra": {
+      "googleApiKey": "AIzaSyCtVR76BLZhF4qjFRCP3yv8FkrTnzEhR20",
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "7f812a2f-e0ba-4e7a-8c2c-60c3cfd23143"
+      }
     }
   }
 }
