@@ -1,38 +1,33 @@
-import React, { useState, useEffect, useContext, useRef } from "react";
-import { View, FlatList, Alert, StyleSheet, Image } from "react-native";
-import MapView, { Marker } from "react-native-maps";
-import * as Location from "expo-location";
-import {
-  TextInput,
-  Button,
-  Text,
-  ActivityIndicator,
-  Menu,
-} from "react-native-paper";
+import { Ionicons } from "@expo/vector-icons";
+import { formatDistanceToNow } from "date-fns";
 import * as ImagePicker from "expo-image-picker";
-import { AuthContext } from "../../context/AuthContext";
+import * as Location from "expo-location";
 import { useRouter } from "expo-router";
-import { styles } from "../../styles/IceReporter";
-import { startBackgroundLocationUpdates } from "../../utils/backgroundLocationTask.js";
 import {
   collection,
-  query,
   onSnapshot,
   orderBy,
+  query,
   where,
 } from "firebase/firestore";
-import { db } from "../../config/firebase";
-import { customMapStyle } from "../../styles/mapStyle";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform } from "react-native";
-import { formatDistanceToNow } from "date-fns";
-import { Ionicons } from "@expo/vector-icons";
+import { Alert, FlatList, Image, Platform, TouchableOpacity, View } from "react-native";
 import ImageViewing from "react-native-image-viewing";
-import { TouchableOpacity } from "react-native";
+import MapView, { Marker } from "react-native-maps";
+import {
+  ActivityIndicator,
+  Text,
+  TextInput
+} from "react-native-paper";
+import { db } from "../../config/firebase";
+import { AuthContext } from "../../context/AuthContext";
+import { styles } from "../../styles/IceReporter";
+import { customMapStyle } from "../../styles/mapStyle";
+import { startBackgroundLocationUpdates } from "../../utils/backgroundLocationTask.js";
 // bottom sheet and helpers
 import BottomSheet, {
-  BottomSheetScrollView,
-  BottomSheetFlatList,
+  BottomSheetFlatList
 } from "@gorhom/bottom-sheet";
 import { useMemo } from "react";
 import { KeyboardAvoidingView } from "react-native";
@@ -40,16 +35,15 @@ import { KeyboardAvoidingView } from "react-native";
 // Firestore extras for comments
 import {
   addDoc,
-  serverTimestamp,
-  updateDoc,
+  arrayRemove,
+  arrayUnion,
   doc,
   increment,
-  arrayUnion,
-  arrayRemove,
+  serverTimestamp,
+  updateDoc,
 } from "firebase/firestore";
 
 import { ScrollView } from "react-native-gesture-handler";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import RaidReportForm from "../../components/RaidReportForm";
 import { registerForPushNotifications } from "../../utils/registerPushToken";
 
@@ -113,11 +107,11 @@ const IceReporter = () => {
 
   const filters = [
     { label: "All", value: "all", emoji: "🌍" },
-    { label: "ICE Activity", value: "ice_agents", emoji: "🚨" },
-    { label: "Police", value: "second_hand", emoji: "🚓" },
-    { label: "Suspicious Vehicle", value: "suspicious", emoji: "🚗" },
-    { label: "Checkpoints", value: "checkpoint", emoji: "🚧" },
-    { label: "SOS", value: "sos", emoji: "🆘" },
+    { label: "SOS - Emergency Assistance Needed", value: "ice_agents", emoji: "🚨" },
+    { label: "Suspicious Vehicle", value: "second_hand", emoji: "🚓" },
+    { label: "Law Enforcement Activity", value: "suspicious", emoji: "🚗" },
+    { label: "Traffic Checkpoint or Road Closure", value: "checkpoint", emoji: "🚧" },
+    { label: "Abandoned Vehicle", value: "sos", emoji: "🆘" },
   ];
 
   const [menuVisible, setMenuVisible] = useState(false);

@@ -14,7 +14,7 @@ const LanguageScreen = () => {
 
     // Add short delay to ensure language applies before navigation
     setTimeout(() => {
-      router.replace("/onboarding");
+      router.replace("/report");
     }, 100);
   };
 

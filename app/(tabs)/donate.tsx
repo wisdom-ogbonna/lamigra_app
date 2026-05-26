@@ -1,17 +1,16 @@
-import React, { useState, useRef } from "react";
+import { useNavigation } from "@react-navigation/native";
+import { CardField, useConfirmPayment } from "@stripe/stripe-react-native";
+import React, { useRef, useState } from "react";
 import {
-  View,
+  ActivityIndicator,
+  Alert,
+  Modal,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-  StyleSheet,
-  Keyboard,
-  Modal,
+  View,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { CardField, useConfirmPayment } from "@stripe/stripe-react-native";
 import { WebView } from "react-native-webview";
 
 const API_URL = "https://lamigra-backend.onrender.com";
@@ -126,9 +125,9 @@ export default function DonationScreen() {
     <View style={styles.container}>
       <Text style={styles.header}>Support Our Mission</Text>
       <Text style={styles.missionText}>
-  Your donation helps cover app maintenance, security, and the development of new features.
-</Text>
-
+        Your donation helps cover app maintenance, security, and the development
+        of new features.
+      </Text>
 
       <View style={styles.cardContainer}>
         <TextInput
@@ -220,6 +219,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f8faff",
+    justifyContent: "center",
     padding: 20,
     paddingTop: 50,
   },
@@ -238,6 +238,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.06,
     shadowRadius: 20,
     elevation: 5,
+    width: "100%",
+    maxWidth: 420,
+    alignSelf: "center",
   },
   section: {
     fontSize: 16,
@@ -313,12 +316,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   missionText: {
-  textAlign: "center",
-  fontSize: 15,
-  color: "#555",
-  lineHeight: 22,
-  marginBottom: 25,
-  paddingHorizontal: 10,
-},
-
+    textAlign: "center",
+    fontSize: 15,
+    color: "#555",
+    lineHeight: 22,
+    marginBottom: 25,
+    paddingHorizontal: 10,
+  },
 });
